@@ -1,6 +1,6 @@
-from document import DrawingDocument
-from legacy import export_to_dict, render_text
+from document import DrawingDocument, History
 from models import Circle, Point, Rectangle, Style, TextLabel
+from visitors import export_to_dict, render_text
 
 
 def build_demo_document() -> DrawingDocument:
@@ -18,12 +18,24 @@ def build_demo_document() -> DrawingDocument:
 
 def main() -> None:
     document = build_demo_document()
+    history = History(document)
 
-    print("TEXT RENDER")
+    print("TEXT RENDER (Visitor)")
     print(render_text(document.shapes()))
     print()
-    print("DICT EXPORT")
+    print("DICT EXPORT (Visitor)")
     print(export_to_dict(document.shapes()))
+    print()
+
+    history.backup()
+    document.move_all(100, 100)
+    print("AFTER move_all(100, 100)")
+    print(render_text(document.shapes()))
+    print()
+
+    history.undo()
+    print("AFTER undo (Memento)")
+    print(render_text(document.shapes()))
 
 
 if __name__ == "__main__":

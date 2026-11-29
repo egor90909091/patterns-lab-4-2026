@@ -13,6 +13,9 @@ class Circle:
     def move(self, dx: float, dy: float) -> None:
         self.center = Point(self.center.x + dx, self.center.y + dy)
 
+    def accept(self, visitor):
+        return visitor.visit_circle(self)
+
 
 @dataclass
 class Rectangle:
@@ -24,6 +27,9 @@ class Rectangle:
     def move(self, dx: float, dy: float) -> None:
         self.top_left = Point(self.top_left.x + dx, self.top_left.y + dy)
 
+    def accept(self, visitor):
+        return visitor.visit_rectangle(self)
+
 
 @dataclass
 class TextLabel:
@@ -33,3 +39,6 @@ class TextLabel:
 
     def move(self, dx: float, dy: float) -> None:
         self.position = Point(self.position.x + dx, self.position.y + dy)
+
+    def accept(self, visitor):
+        return visitor.visit_text_label(self)
