@@ -31,7 +31,7 @@ class DrawingDocument:
         return DocumentMemento(self._shapes)
 
     def restore(self, memento: DocumentMemento) -> None:
-        self._shapes = copy.deepcopy(memento._shapes)
+        self._shapes = memento._shapes
 
 
 class History:
