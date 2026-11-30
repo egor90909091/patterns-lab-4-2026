@@ -5,7 +5,7 @@ from typing import Any
 
 
 class DocumentMemento:
-    """Снимок состояния документа. Снаружи его содержимое не используется."""
+    """Снимок состояния документа"""
 
     def __init__(self, shapes: list[Any]) -> None:
         self._shapes = copy.deepcopy(shapes)
